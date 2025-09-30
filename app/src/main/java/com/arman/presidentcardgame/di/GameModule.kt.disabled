@@ -1,0 +1,21 @@
+package com.arman.presidentcardgame.di
+
+import com.arman.presidentcardgame.rules.ClassicRuleSet
+import com.arman.presidentcardgame.rules.RuleSet
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/**
+ * Hilt module for providing game-related dependencies.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class GameModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindRuleSet(classicRuleSet: ClassicRuleSet): RuleSet
+}
